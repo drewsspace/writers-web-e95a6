@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Writer's Web</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@400;600&family=Homemade+Apple&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ==================== Paper texture (decorative) ==================== -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- ==================== Closed Book / Landing ==================== -->
+  <section class="screen screen--closed-book" data-screen="landing">
+    <div class="closed-book">
+      <div class="closed-book__cover">
+        <div class="closed-book__spine"></div>
+        <div class="closed-book__title">
+          <p class="closed-book__kicker">— a place for —</p>
+          <h1 class="closed-book__name">The Writer's Web</h1>
+          <p class="closed-book__tagline">Bring a page. Leave with a chapter.</p>
+          <div class="closed-book__flourish">❦</div>
+        </div>
+      </div>
+      <div class="closed-book__pages"></div>
+      <div class="closed-book__shadow"></div>
+    </div>
+    <p class="closed-book__prompt">Sign in to The Writer's Web.</p>
+    <div class="closed-book__buttons">
+      <button class="btn btn--primary" data-action="go-signup">Sign In <span class="btn__sub">(new)</span></button>
+      <button class="btn btn--ghost" data-action="go-login">Log In <span class="btn__sub">(returning)</span></button>
+    </div>
+  </section>
+
+  <!-- ==================== Sign Up ==================== -->
+  <section class="screen screen--auth" data-screen="signup" hidden>
+    <div class="auth-card">
+      <button class="auth-card__back" data-action="back-to-landing" aria-label="Back">←</button>
+      <p class="eyebrow">A new account</p>
+      <h2 class="auth-card__title">Choose a quiet name to write under.</h2>
+      <p class="auth-card__lede">
+        No real names, emails, or anything that points back to you. The whole point is that
+        you can be brave on the page.
+      </p>
+      <form class="auth-form" data-form="signup">
+        <label class="field">
+          <span class="field__label">Username</span>
+          <input
+            class="field__input"
+            type="text"
+            name="username"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="e.g. quiet_quill, midnightreader, seventh_door"
+            required
+          />
+          <span class="field__hint">Letters, numbers, dots, dashes, and underscores. Keep it anonymous.</span>
+          <span class="field__error" data-error="username" hidden></span>
+        </label>
+        <label class="field">
+          <span class="field__label">Password</span>
+          <input
+            class="field__input"
+            type="password"
+            name="password"
+            autocomplete="new-password"
+            placeholder="At least 8 characters"
+            minlength="8"
+            required
+          />
+        </label>
+        <div class="payment">
+          <div class="payment__row">
+            <span class="payment__label">One-time entry fee</span>
+            <span class="payment__amount">$2.00</span>
+          </div>
+          <p class="payment__note">
+            Paid once, never again. It funds the lights and keeps the trolls out.
+          </p>
+        </div>
+        <button class="btn btn--primary btn--block" type="submit">Pay $2 &amp; enter</button>
+        <p class="auth-form__switch">
+          Already a member?
+          <a href="#" data-action="go-login">Log in instead.</a>
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==================== Log In ==================== -->
+  <section class="screen screen--auth" data-screen="login" hidden>
+    <div class="auth-card">
+      <button class="auth-card__back" data-action="back-to-landing" aria-label="Back">←</button>
+      <p class="eyebrow">Welcome back</p>
+      <h2 class="auth-card__title">Pick up where you left off.</h2>
+      <form class="auth-form" data-form="login">
+        <label class="field">
+          <span class="field__label">Username</span>
+          <input class="field__input" type="text" name="username" autocomplete="off" spellcheck="false" required />
+        </label>
+        <label class="field">
+          <span class="field__label">Password</span>
+          <input class="field__input" type="password" name="password" autocomplete="current-password" required />
+          <span class="field__error" data-error="login" hidden></span>
+        </label>
+        <button class="btn btn--primary btn--block" type="submit">Open the book</button>
+        <p class="auth-form__switch">
+          New here?
+          <a href="#" data-action="go-signup">Sign in.</a>
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==================== Open Book / Welcome ==================== -->
+  <section class="screen screen--welcome" data-screen="welcome" hidden>
+    <div class="open-book">
+      <div class="open-book__page open-book__page--left">
+        <p class="open-book__kicker">— a note from the founder —</p>
+        <p class="open-book__welcome handwriting">
+          Welcome to The Writer's Web.
+        </p>
+        <p class="open-book__body">
+          This is a quiet place for loud imaginations. Bring a passage you're stuck on,
+          ask a real question, and trust that someone out there will read it like it
+          matters — because it does.
+        </p>
+        <p class="open-book__body">
+          Be generous with each other. Be honest. Sign your work with the name you chose.
+        </p>
+        <p class="open-book__sig handwriting">— Founder</p>
+      </div>
+      <div class="open-book__page open-book__page--right">
+        <p class="open-book__kicker">— what to do next —</p>
+        <ul class="open-book__choices">
+          <li><span class="open-book__num">1</span> Share a passage you're working on.</li>
+          <li><span class="open-book__num">2</span> Read someone else's and lend a hand.</li>
+          <li><span class="open-book__num">3</span> Wander the shelves by genre.</li>
+        </ul>
+        <button class="btn btn--primary btn--block" data-action="go-home">Open the home page</button>
+      </div>
+      <div class="open-book__binding"></div>
+    </div>
+  </section>
+
+  <!-- ==================== App Shell (Home / Genre / Post / Create / Account) ==================== -->
+  <section class="screen screen--app" data-screen="app" hidden>
+    <header class="app-header">
+      <div class="app-header__brand" data-action="go-home">
+        <span class="app-header__icon" aria-hidden="true">
+          <svg viewBox="0 0 32 24" width="28" height="22"><path d="M2 4 Q2 2 4 2 L14 2 Q16 2 16 4 L16 22 Q16 20 14 20 L4 20 Q2 20 2 22 Z M30 4 Q30 2 28 2 L18 2 Q16 2 16 4 L16 22 Q16 20 18 20 L28 20 Q30 20 30 22 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="app-header__name">The Writer's Web</span>
+      </div>
+      <nav class="app-header__nav">
+        <button class="app-nav__link" data-action="go-home">Home</button>
+        <button class="app-nav__link" data-action="go-create">Share a passage</button>
+        <button class="app-nav__link" data-action="go-account">Account</button>
+        <button class="app-nav__link app-nav__link--user" data-action="go-account">
+          <span class="app-nav__user-label">Signed in as</span>
+          <span class="app-nav__user-name" data-bind="current-username">—</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="app-main">
+      <!-- Home view -->
+      <div class="view" data-view="home">
+        <div class="view__header">
+          <p class="eyebrow">Home</p>
+          <h2 class="view__title">What would you like to do today?</h2>
+        </div>
+
+        <div class="cta-cards">
+          <button class="cta-card cta-card--primary" data-action="go-create">
+            <span class="cta-card__icon" aria-hidden="true">✒︎</span>
+            <span class="cta-card__title">Share a passage</span>
+            <span class="cta-card__body">Drop in something you're stuck on and ask the room a question.</span>
+          </button>
+          <button class="cta-card" data-action="scroll-to-genres">
+            <span class="cta-card__icon" aria-hidden="true">📖</span>
+            <span class="cta-card__title">Help a writer</span>
+            <span class="cta-card__body">Read passages, leave ideas, give the gift of an outside eye.</span>
+          </button>
+        </div>
+
+        <div class="view__section" id="genres">
+          <p class="eyebrow">The shelves</p>
+          <h3 class="view__subtitle">Browse by genre</h3>
+          <div class="genre-grid" data-bind="genre-grid"></div>
+        </div>
+
+        <div class="view__section">
+          <p class="eyebrow">Most recent</p>
+          <h3 class="view__subtitle">Fresh ink</h3>
+          <div class="post-list" data-bind="recent-posts"></div>
+        </div>
+
+        <div class="view__section">
+          <p class="eyebrow">Could use an eye</p>
+          <h3 class="view__subtitle">No responses yet</h3>
+          <div class="post-list" data-bind="needs-help-posts"></div>
+        </div>
+      </div>
+
+      <!-- Genre view -->
+      <div class="view" data-view="genre" hidden>
+        <button class="back-link" data-action="go-home">← Back to home</button>
+        <div class="view__header">
+          <p class="eyebrow" data-bind="genre-eyebrow">Genre</p>
+          <h2 class="view__title" data-bind="genre-title">—</h2>
+          <p class="view__lede" data-bind="genre-lede"></p>
+        </div>
+        <div class="post-list post-list--full" data-bind="genre-posts"></div>
+      </div>
+
+      <!-- Post detail view -->
+      <div class="view" data-view="post" hidden>
+        <button class="back-link" data-action="go-back-from-post">← Back</button>
+        <article class="post-detail">
+          <header class="post-detail__header">
+            <span class="genre-pill" data-bind="post-genre">—</span>
+            <h2 class="post-detail__title" data-bind="post-question">—</h2>
+            <p class="post-detail__byline">
+              shared by <span class="byline-name" data-bind="post-author">—</span>
+              <span class="byline-dot">·</span>
+              <span data-bind="post-time">—</span>
+            </p>
+          </header>
+          <div class="post-detail__excerpt" data-bind="post-excerpt"></div>
+        </article>
+
+        <section class="responses">
+          <header class="responses__header">
+            <h3 class="responses__title">Responses</h3>
+            <p class="responses__count" data-bind="response-count">0 so far</p>
+          </header>
+          <div class="response-list" data-bind="response-list"></div>
+
+          <form class="response-form" data-form="response">
+            <label class="field">
+              <span class="field__label">Lend a hand</span>
+              <textarea
+                class="field__input field__input--ink"
+                name="body"
+                rows="6"
+                placeholder="Share an idea, a question, an edit, an encouragement..."
+                required
+              ></textarea>
+              <span class="field__hint">Long-form is welcome. Be honest. Be kind.</span>
+            </label>
+            <div class="response-form__actions">
+              <span class="response-form__byline">posting as <span data-bind="current-username-2">—</span></span>
+              <button class="btn btn--primary" type="submit">Send response</button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <!-- Create post view -->
+      <div class="view" data-view="create" hidden>
+        <button class="back-link" data-action="go-home">← Back to home</button>
+        <div class="view__header">
+          <p class="eyebrow">A new passage</p>
+          <h2 class="view__title">Share what you have so far.</h2>
+          <p class="view__lede">
+            Drop in your excerpt, choose a shelf, and ask the room a real question.
+          </p>
+        </div>
+
+        <form class="create-form" data-form="create-post">
+          <label class="field">
+            <span class="field__label">Genre</span>
+            <select class="field__input field__select" name="genre" data-bind="genre-select" required>
+              <option value="" disabled selected>Choose a shelf...</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="field__label">Your excerpt</span>
+            <textarea
+              class="field__input field__input--ink field__input--tall"
+              name="excerpt"
+              rows="14"
+              placeholder="Paste in the part of your story you have so far..."
+              required
+            ></textarea>
+            <span class="field__hint">As much or as little as you like. The more context, the better the help.</span>
+          </label>
+
+          <label class="field">
+            <span class="field__label">Your question for the room</span>
+            <textarea
+              class="field__input field__input--ink"
+              name="question"
+              rows="3"
+              placeholder="e.g. What obstacles could my character face on Earth? Does this opening work?"
+              required
+            ></textarea>
+          </label>
+
+          <div class="create-form__actions">
+            <button class="btn btn--ghost" type="button" data-action="go-home">Cancel</button>
+            <button class="btn btn--primary" type="submit">Share with the web</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Account view -->
+      <div class="view" data-view="account" hidden>
+        <button class="back-link" data-action="go-home">← Back to home</button>
+        <div class="view__header">
+          <p class="eyebrow">Your account</p>
+          <h2 class="view__title">Quietly yours.</h2>
+        </div>
+        <div class="account-card">
+          <div class="account-row">
+            <span class="account-row__label">You write here as</span>
+            <span class="account-row__value" data-bind="current-username-3">—</span>
+          </div>
+          <div class="account-row">
+            <span class="account-row__label">Member since</span>
+            <span class="account-row__value" data-bind="member-since">—</span>
+          </div>
+          <div class="account-row">
+            <span class="account-row__label">Passages shared</span>
+            <span class="account-row__value" data-bind="my-post-count">0</span>
+          </div>
+          <div class="account-row">
+            <span class="account-row__label">Responses given</span>
+            <span class="account-row__value" data-bind="my-response-count">0</span>
+          </div>
+        </div>
+
+        <div class="account-actions">
+          <button class="btn btn--ghost" data-action="logout">Log out</button>
+        </div>
+
+        <p class="account-note">
+          We never collected your real name. There's nothing here to show but the work you've done.
+        </p>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <p>The Writer's Web · a quiet place for loud imaginations</p>
+    </footer>
+  </section>
+
+  <!-- ==================== Toast ==================== -->
+  <div class="toast" data-bind="toast" hidden></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
